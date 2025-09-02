@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Gestionar citas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/home">Inicio</ion-button>
+      <ion-button routerLink="/settings">Config</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="add()">
+    <ion-item>
+      <ion-label position="stacked">Frase</ion-label>
+      <ion-input formControlName="text" placeholder="Escribe la cita"></ion-input>
+    </ion-item>
+
+    <ion-item class="ion-margin-top">
+      <ion-label position="stacked">Autor</ion-label>
+      <ion-input formControlName="author" placeholder="Autor de la cita"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="ion-margin-top" type="submit" [disabled]="form.invalid">
+      AGREGAR CITA
+    </ion-button>
+  </form>
+
+  <ion-list class="ion-margin-top">
+    <ion-item lines="none">
+      <ion-label><strong>Citas guardadas</strong></ion-label>
+    </ion-item>
+
+    <ng-container *ngIf="(quotes$ | async)?.length; else empty">
+      <ion-card *ngFor="let q of (quotes$ | async); trackBy: trackById">
+        <ion-card-header>
+          <ion-card-title>{{ q.author }}</ion-card-title>
+          <ion-card-subtitle>Id: {{ q.id }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          “{{ q.text }}”
+          <div class="actions">
+            <ion-button color="danger" size="small" (click)="remove(q.id)">Eliminar</ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+
+    <ng-template #empty>
+      <ion-item lines="none">
+        <ion-label color="medium">Aún no hay citas guardadas.</ion-label>
+      </ion-item>
+    </ng-template>
+  </ion-list>
+</ion-content>

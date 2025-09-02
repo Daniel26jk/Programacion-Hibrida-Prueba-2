@@ -1,0 +1,89 @@
+html, body { height: 100%; margin: 0; }
+
+/* Sí puede tener 100%: el contenedor del outlet */
+ion-app, ion-router-outlet { height: 100%; }
+
+/* Fondo/colores, sin tocar la altura */
+ion-content {
+  --background: #ffffff;   /* o #f7f8fa si prefieres */
+  color: #111;
+}
+
+/* ====== Header / Toolbar ====== */
+ion-header, ion-toolbar {
+  --background: #ffffff;
+  color: #111;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+ion-title { font-weight: 600; }
+
+/* ====== Tarjetas (citas) ====== */
+ion-card {
+  background: #ffffff;
+  color: inherit;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  margin: 12px 8px;
+}
+ion-card-title { font-size: 20px; font-weight: 600; }
+ion-card-subtitle { color: #666; }
+
+/* ====== Listas / Items / Inputs ====== */
+ion-list { background: transparent; }
+
+ion-item {
+  --background: #ffffff;
+  --border-radius: 10px;
+  margin: 8px 0;
+}
+
+ion-label { color: #333; }
+
+ion-input, ion-textarea {
+  color: #111;
+  /* Por si el tema oscurece el texto dentro del input */
+  --color: #111;
+}
+
+/* Mensajes de error de validación */
+ion-text[color="danger"] {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* ====== Botones ====== */
+ion-button {
+  --background: #3880ff; /* azul Ionic */
+  --color: #fff;
+  --border-radius: 10px;
+  font-weight: 600;
+}
+
+ion-button[fill="outline"] {
+  --color: #3880ff;
+  --border-color: #3880ff;
+}
+
+/* ====== Utilidades ====== */
+.container {
+  padding: 16px;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Si alguna página necesita que el contenido rellene sin padding adicional: */
+.full-bleed {
+  --padding-top: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+/* ====== Responsive pequeño ajuste ====== */
+@media (min-width: 768px) {
+  ion-card { margin: 16px auto; max-width: 720px; }
+}

@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inicio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/manage">Gestionar</ion-button>
+      <ion-button routerLink="/settings">Config</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ng-container *ngIf="current; else empty">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ current?.author }}</ion-card-title>
+        <ion-card-subtitle>Id: {{ current?.id }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content class="quote">
+        “{{ current?.text }}”
+      </ion-card-content>
+    </ion-card>
+
+    <div class="actions">
+      <ion-button fill="outline" (click)="prev()">Anterior</ion-button>
+      <ion-button (click)="random()">Otra cita</ion-button>
+      <ion-button fill="outline" (click)="next()">Siguiente</ion-button>
+    </div>
+
+    <div class="counter" *ngIf="quotes.length > 0">
+      {{ idx + 1 }} / {{ quotes.length }} citas
+    </div>
+  </ng-container>
+
+  <ng-template #empty>
+    <ion-text color="medium">
+      No hay citas. Ve a <b>Gestionar</b> para agregar.
+    </ion-text>
+  </ng-template>
+
+</ion-content>

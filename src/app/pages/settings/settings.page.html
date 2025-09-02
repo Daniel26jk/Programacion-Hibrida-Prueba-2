@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-label>Borrar todas las citas al iniciar</ion-label>
+      <ion-toggle
+        [checked]="clearOnStart"
+        (ionChange)="onToggle($event)"
+      ></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="clearNow()">
+    Borrar ahora (probar)
+  </ion-button>
+  <ion-button expand="block" fill="outline" class="ion-margin-top" (click)="resetExamples()">
+  Restablecer 3 ejemplos
+</ion-button>
+
+  <ion-text color="medium" *ngIf="saving">Guardando…</ion-text>
+</ion-content>
